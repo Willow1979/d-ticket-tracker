@@ -6,97 +6,35 @@
   <meta name="theme-color" content="#173e70">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="D-Ticket">
-  <!-- Für 100 % zuverlässiges iPhone-Icon: icon.png (180x180px) mit auf GitHub hochladen -->
-  <link rel="apple-touch-icon" href="icon.png">
-  <link rel="icon" type="image/png" href="icon.png">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%23173e70'/%3E%3Crect x='26' y='44' width='128' height='84' rx='16' fill='%23ffffff'/%3E%3Crect x='40' y='58' width='100' height='34' rx='8' fill='%232e6bb0'/%3E%3Ccircle cx='54' cy='110' r='8' fill='%23173e70'/%3E%3Ccircle cx='126' cy='110' r='8' fill='%23173e70'/%3E%3Crect x='72' y='106' width='36' height='8' rx='4' fill='%23cbd5e1'/%3E%3Cpath d='M52 146h76M40 156l14-20M140 156l-14-20' stroke='%2392f5bb' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" id="apple-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%23173e70'/%3E%3Crect x='26' y='44' width='128' height='84' rx='16' fill='%23ffffff'/%3E%3Crect x='40' y='58' width='100' height='34' rx='8' fill='%232e6bb0'/%3E%3Ccircle cx='54' cy='110' r='8' fill='%23173e70'/%3E%3Ccircle cx='126' cy='110' r='8' fill='%23173e70'/%3E%3Crect x='72' y='106' width='36' height='8' rx='4' fill='%23cbd5e1'/%3E%3Cpath d='M52 146h76M40 156l14-20M140 156l-14-20' stroke='%2392f5bb' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="icon" id="fav-icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%23173e70'/%3E%3Crect x='26' y='44' width='128' height='84' rx='16' fill='%23ffffff'/%3E%3Crect x='40' y='58' width='100' height='34' rx='8' fill='%232e6bb0'/%3E%3Ccircle cx='54' cy='110' r='8' fill='%23173e70'/%3E%3Ccircle cx='126' cy='110' r='8' fill='%23173e70'/%3E%3Crect x='72' y='106' width='36' height='8' rx='4' fill='%23cbd5e1'/%3E%3Cpath d='M52 146h76M40 156l14-20M140 156l-14-20' stroke='%2392f5bb' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E">
   <title>Mein D-Ticket</title>
   <style>
-    :root{
-      font-family:system-ui,-apple-system,sans-serif;
-      color:#18304a;
-      background:#eef3f9;
-    }
+    :root{font-family:system-ui,-apple-system,sans-serif;color:#18304a;background:#eef3f9}
     *{box-sizing:border-box}
     body{margin:0}
     main{max-width:520px;margin:auto;padding:18px 16px 45px}
     h1{font-size:26px;margin:10px 0 3px}
     .muted{color:#63758a;font-size:13px}
-    .card{
-      background:white;
-      border-radius:18px;
-      padding:18px;
-      margin:14px 0;
-      box-shadow:0 3px 16px #1234 0;
-    }
+    .card{background:white;border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 3px 16px #1234 0}
     .hero{background:#173e70;color:white}
     .hero .muted{color:#d5e3f5}
     .total{font-size:40px;font-weight:750;margin:8px 0}
-    .row{
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      gap:10px;
-      flex-wrap:wrap;
-    }
-    .ride{
-      display:flex;
-      justify-content:space-between;
-      width:100%;
-      margin-top:10px;
-      border:1px solid #dce6f3;
-      background:#f2f7ff;
-      color:#18304a;
-      border-radius:13px;
-      padding:17px;
-      font-size:17px;
-      font-weight:650;
-      cursor:pointer;
-    }
+    .row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+    .ride{display:flex;justify-content:space-between;width:100%;margin-top:10px;border:1px solid #dce6f3;background:#f2f7ff;color:#18304a;border-radius:13px;padding:17px;font-size:17px;font-weight:650;cursor:pointer}
     button:focus-visible,input:focus-visible{outline:3px solid #4287ee}
     button:active{filter:brightness(.94)}
-    button.small{
-      border:0;
-      background:#e4eefb;
-      color:#173e70;
-      border-radius:9px;
-      padding:8px 10px;
-      font-weight:650;
-      font-size:13px;
-      cursor:pointer;
-    }
+    button.small{border:0;background:#e4eefb;color:#173e70;border-radius:9px;padding:8px 10px;font-weight:650;font-size:13px;cursor:pointer}
     button.danger{background:#fee2e2;color:#b91c1c}
     button:disabled{opacity:.4}
-    input{
-      font:inherit;
-      border:1px solid #cbd5e1;
-      border-radius:8px;
-      padding:7px 8px;
-      max-width:150px;
-    }
+    input{font:inherit;border:1px solid #cbd5e1;border-radius:8px;padding:7px 8px;max-width:150px}
     label{font-size:14px}
-    .history-scroll{
-      max-height:290px;
-      overflow-y:auto;
-      -webkit-overflow-scrolling:touch;
-      margin-top:10px;
-      padding-right:4px;
-    }
+    .history-scroll{max-height:290px;overflow-y:auto;-webkit-overflow-scrolling:touch;margin-top:10px;padding-right:4px}
     .entry{padding:10px 0;border-bottom:1px solid #e5edf5}
     .entry:last-child{border-bottom:0}
     .entry-info{font-size:14px;font-weight:500}
-    .entry-actions{
-      display:flex;
-      align-items:center;
-      gap:6px;
-      margin-top:8px;
-      flex-wrap:wrap;
-    }
-    .entry-actions input[type="date"]{
-      font-size:13px;
-      padding:5px 7px;
-      max-width:142px;
-    }
+    .entry-actions{display:flex;align-items:center;gap:6px;margin-top:8px;flex-wrap:wrap}
+    .entry-actions input[type="date"]{font-size:13px;padding:5px 7px;max-width:142px}
     .green{color:#92f5bb}
     .orange{color:#ffd2a1}
     @media(prefers-color-scheme:dark){
@@ -117,7 +55,6 @@
   <h1>🚆 Mein D-Ticket</h1>
   <p class="muted">Ein Tipp pro Fahrt. Dein persönlicher Fahrtenwert.</p>
 
-  <!-- Hero-Card: Monatswert & Bilanz -->
   <section class="card hero">
     <div>Fahrtenwert im Monat</div>
     <div class="total" id="total">0 €</div>
@@ -125,7 +62,6 @@
     <div id="count" class="muted"></div>
   </section>
 
-  <!-- Monat & Ticketpreis -->
   <section class="card">
     <div class="row">
       <label for="month"><strong>Monat</strong></label>
@@ -138,7 +74,6 @@
     <p class="muted">Ein neuer Preis gilt ab dem gewählten Monat. Ältere Monate bleiben unverändert.</p>
   </section>
 
-  <!-- Schnellerfassung -->
   <section class="card">
     <strong>Fahrt erfassen</strong>
     <button class="ride" data-type="MVV">🚌 MVV <span>+10 €</span></button>
@@ -147,7 +82,6 @@
     <p id="notice" class="muted" aria-live="polite">Standardmäßig wird das heutige Datum gespeichert.</p>
   </section>
 
-  <!-- Monats- & Jahresübersicht -->
   <section class="card">
     <strong>Monatsübersicht</strong>
     <p id="breakdown"></p>
@@ -158,7 +92,6 @@
     <p id="yearsum"></p>
   </section>
 
-  <!-- Scrollbare Monats-Historie -->
   <section class="card">
     <div class="row">
       <strong>Fahrten im gewählten Monat</strong>
@@ -167,7 +100,6 @@
     <div id="history" class="history-scroll"></div>
   </section>
 
-  <!-- Backup & Export -->
   <section class="card">
     <strong>Backup für iCloud</strong>
     <p class="muted">Deine Fahrten liegen nur in diesem Browser auf diesem Gerät, nicht öffentlich auf GitHub. Speichere regelmäßig ein Backup in iCloud Drive, besonders vor einem Handywechsel.</p>
@@ -184,6 +116,63 @@
 <script>
 (()=>{
   'use strict';
+
+  // Dynamisches PNG-Icon für iOS Homescreen direkt aus dem Code erzeugen
+  (function generatePngIcon() {
+    try {
+      const c = document.createElement('canvas');
+      c.width = 180;
+      c.height = 180;
+      const ctx = c.getContext('2d');
+
+      // Dunkelblauer Hintergrund
+      ctx.fillStyle = '#173e70';
+      ctx.fillRect(0, 0, 180, 180);
+
+      // Weißer Zug-Körper
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.roundRect(26, 42, 128, 86, 16);
+      ctx.fill();
+
+      // Blaues Zug-Fenster
+      ctx.fillStyle = '#2e6bb0';
+      ctx.beginPath();
+      ctx.roundRect(40, 56, 100, 36, 8);
+      ctx.fill();
+
+      // Scheinwerfer
+      ctx.fillStyle = '#173e70';
+      ctx.beginPath(); ctx.arc(54, 110, 8, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(126, 110, 8, 0, Math.PI * 2); ctx.fill();
+
+      // Mittlere Zierleiste
+      ctx.fillStyle = '#cbd5e1';
+      ctx.beginPath();
+      ctx.roundRect(72, 106, 36, 8, 4);
+      ctx.fill();
+
+      // Gleise in Mintgrün
+      ctx.strokeStyle = '#92f5bb';
+      ctx.lineWidth = 9;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(52, 146); ctx.lineTo(128, 146);
+      ctx.moveTo(40, 158); ctx.lineTo(56, 134);
+      ctx.moveTo(140, 158); ctx.lineTo(124, 134);
+      ctx.stroke();
+
+      const pngUrl = c.toDataURL('image/png');
+      const appleIcon = document.getElementById('apple-icon');
+      const favIcon = document.getElementById('fav-icon');
+      if (appleIcon) appleIcon.href = pngUrl;
+      if (favIcon) {
+        favIcon.type = 'image/png';
+        favIcon.href = pngUrl;
+      }
+    } catch (e) {}
+  })();
+
   const $ = id => document.getElementById(id),
         K = 'dt-rides-v2',
         P = 'dt-prices-v2',
@@ -248,8 +237,7 @@
     $('balance').textContent = diff >= 0
       ? 'Über Ticketkosten: ' + money(diff)
       : 'Bis zum Ticketpreis: ' + money(-diff);
-    $('balance').className = diff >= 0 ? 'green' : 'orange';
-    $('count').textContent = monthEntries.length + (monthEntries.length === 1 ? ' Fahrt' : ' Fahrten');
+    $('balance').className = diff >= 0 ? 'green' : 'orange';$('count').textContent = monthEntries.length + (monthEntries.length === 1 ? ' Fahrt' : ' Fahrten');
 
     $('breakdown').textContent = Object.keys(values)
       .map(t => t + ': ' + monthEntries.filter(item => item.ride.type === t).length)
@@ -324,21 +312,18 @@
     $('yearsum').textContent = yr.length + (yr.length === 1 ? ' Fahrt' : ' Fahrten') + ' · ' + money(sum) + ' Gegenwert';
   }
 
-  $('month').value = today().slice(0, 7);
-  $('year').value = today().slice(0, 4);
+  $('month').value = today().slice(0, 7);$('year').value = today().slice(0, 4);
 
   document.querySelectorAll('[data-type]').forEach(b => b.addEventListener('click', () => {
     const t = b.dataset.type;
     rides.push({date: today(), type: t, value: values[t]});
-    $('month').value = today().slice(0, 7);
-    $('year').value = today().slice(0, 4);
+    $('month').value = today().slice(0, 7);$('year').value = today().slice(0, 4);
     save();
     render();
     $('notice').textContent = '✓ ' + t + ' gespeichert.';
   }));
 
-  $('month').addEventListener('change', render);
-  $('year').addEventListener('change', renderYear);
+  $('month').addEventListener('change', render);$('year').addEventListener('change', renderYear);
 
   $('price').addEventListener('change', () => {
     const n = Number($('price').value);
@@ -399,16 +384,3 @@
       prices = x.prices;
       save();
       render();
-      $('notice').textContent = 'Backup wiederhergestellt.';
-    } catch {
-      alert('Backup ungültig oder nicht lesbar.');
-    } finally {
-      e.target.value = '';
-    }
-  });
-
-  render();
-})();
-</script>
-</body>
-</html>
