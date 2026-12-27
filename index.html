@@ -2,122 +2,496 @@
 <html lang="de">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#173e70">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#13325b">
   <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="D-Ticket">
-  <link rel="apple-touch-icon" id="apple-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%23173e70'/%3E%3Crect x='26' y='44' width='128' height='84' rx='16' fill='%23ffffff'/%3E%3Crect x='40' y='58' width='100' height='34' rx='8' fill='%232e6bb0'/%3E%3Ccircle cx='54' cy='110' r='8' fill='%23173e70'/%3E%3Ccircle cx='126' cy='110' r='8' fill='%23173e70'/%3E%3Crect x='72' y='106' width='36' height='8' rx='4' fill='%23cbd5e1'/%3E%3Cpath d='M52 146h76M40 156l14-20M140 156l-14-20' stroke='%2392f5bb' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E">
-  <link rel="icon" id="fav-icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%23173e70'/%3E%3Crect x='26' y='44' width='128' height='84' rx='16' fill='%23ffffff'/%3E%3Crect x='40' y='58' width='100' height='34' rx='8' fill='%232e6bb0'/%3E%3Ccircle cx='54' cy='110' r='8' fill='%23173e70'/%3E%3Ccircle cx='126' cy='110' r='8' fill='%23173e70'/%3E%3Crect x='72' y='106' width='36' height='8' rx='4' fill='%23cbd5e1'/%3E%3Cpath d='M52 146h76M40 156l14-20M140 156l-14-20' stroke='%2392f5bb' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E">
+  <!-- Eingebettetes SVG-Fallback-Icon (wird beim Laden zusätzlich als echtes 180x180 PNG per Canvas gesetzt) -->
+  <link rel="apple-touch-icon" id="apple-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%2313325b'/%3E%3Crect x='26' y='42' width='128' height='86' rx='18' fill='%23ffffff'/%3E%3Crect x='40' y='56' width='100' height='36' rx='9' fill='%232e6bb0'/%3E%3Ccircle cx='54' cy='110' r='8' fill='%2313325b'/%3E%3Ccircle cx='126' cy='110' r='8' fill='%2313325b'/%3E%3Crect x='72' y='106' width='36' height='8' rx='4' fill='%23cbd5e1'/%3E%3Cpath d='M52 146h76M40 158l14-20M140 158l-14-20' stroke='%2392f5bb' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="icon" id="fav-icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%2313325b'/%3E%3Crect x='26' y='42' width='128' height='86' rx='18' fill='%23ffffff'/%3E%3Crect x='40' y='56' width='100' height='36' rx='9' fill='%232e6bb0'/%3E%3Ccircle cx='54' cy='110' r='8' fill='%2313325b'/%3E%3Ccircle cx='126' cy='110' r='8' fill='%2313325b'/%3E%3Crect x='72' y='106' width='36' height='8' rx='4' fill='%23cbd5e1'/%3E%3Cpath d='M52 146h76M40 158l14-20M140 158l-14-20' stroke='%2392f5bb' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E">
   <title>Mein D-Ticket</title>
   <style>
-    :root{font-family:system-ui,-apple-system,sans-serif;color:#18304a;background:#eef3f9}
-    *{box-sizing:border-box}
-    body{margin:0}
-    main{max-width:520px;margin:auto;padding:18px 16px 45px}
-    h1{font-size:26px;margin:10px 0 3px}
-    .muted{color:#63758a;font-size:13px}
-    .card{background:white;border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 3px 16px #1234 0}
-    .hero{background:#173e70;color:white}
-    .hero .muted{color:#d5e3f5}
-    .total{font-size:40px;font-weight:750;margin:8px 0}
-    .row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-    .ride{display:flex;justify-content:space-between;width:100%;margin-top:10px;border:1px solid #dce6f3;background:#f2f7ff;color:#18304a;border-radius:13px;padding:17px;font-size:17px;font-weight:650;cursor:pointer}
-    button:focus-visible,input:focus-visible{outline:3px solid #4287ee}
-    button:active{filter:brightness(.94)}
-    button.small{border:0;background:#e4eefb;color:#173e70;border-radius:9px;padding:8px 10px;font-weight:650;font-size:13px;cursor:pointer}
-    button.danger{background:#fee2e2;color:#b91c1c}
-    button:disabled{opacity:.4}
-    input{font:inherit;border:1px solid #cbd5e1;border-radius:8px;padding:7px 8px;max-width:150px}
-    label{font-size:14px}
-    .history-scroll{max-height:290px;overflow-y:auto;-webkit-overflow-scrolling:touch;margin-top:10px;padding-right:4px}
-    .entry{padding:10px 0;border-bottom:1px solid #e5edf5}
-    .entry:last-child{border-bottom:0}
-    .entry-info{font-size:14px;font-weight:500}
-    .entry-actions{display:flex;align-items:center;gap:6px;margin-top:8px;flex-wrap:wrap}
-    .entry-actions input[type="date"]{font-size:13px;padding:5px 7px;max-width:142px}
-    .green{color:#92f5bb}
-    .orange{color:#ffd2a1}
-    @media(prefers-color-scheme:dark){
-      :root{background:#101a29;color:#eaf1fc}
-      .card{background:#1e2c40}
-      .hero{background:#173e70}
-      .ride{background:#293e57;color:#edf5ff;border-color:#405a77}
-      .muted{color:#b5c4d6}
-      input{background:#263a52;color:white;border-color:#59708c}
-      .entry{border-color:#40536b}
-      button.small{background:#2c4360;color:#eaf1fc}
-      button.danger{background:#522327;color:#fca5a5}
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #173e70;
+      --accent-2: #2563eb;
+      --green: #16a34a;
+      --green-bg: #dcfce7;
+      --green-text: #15803d;
+      --orange: #ea580c;
+      --orange-bg: #ffedd5;
+      --danger-bg: #fee2e2;
+      --danger-text: #b91c1c;
+      --shadow: 0 8px 24px -10px rgba(15, 23, 42, 0.12);
+      --radius: 20px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1220;
+        --surface: #162032;
+        --surface-soft: #1e293b;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --border: #263449;
+        --accent: #3b82f6;
+        --accent-2: #60a5fa;
+        --green: #4ade80;
+        --green-bg: rgba(74, 222, 128, 0.15);
+        --green-text: #86efac;
+        --orange: #fb923c;
+        --orange-bg: rgba(251, 146, 60, 0.15);
+        --danger-bg: rgba(239, 68, 68, 0.18);
+        --danger-text: #fca5a5;
+        --shadow: 0 10px 28px -12px rgba(0, 0, 0, 0.55);
+      }
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    main {
+      max-width: 500px;
+      margin: 0 auto;
+      padding: calc(16px + env(safe-area-inset-top)) 16px 48px;
+    }
+
+    /* Header */
+    .app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 6px 2px 14px;
+    }
+    .app-title {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .app-subtitle {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 2px 0 0;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin: 14px 0;
+      box-shadow: var(--shadow);
+    }
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Hero Card */
+    .hero {
+      background: linear-gradient(135deg, #0f294a 0%, #173e70 55%, #1e5294 100%);
+      color: #ffffff;
+      border: none;
+      padding: 22px 20px;
+    }
+    .hero-label {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: rgba(255, 255, 255, 0.78);
+      font-weight: 600;
+    }
+    .total {
+      font-size: 44px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin: 4px 0 10px;
+      line-height: 1.05;
+    }
+    .hero-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 650;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+    }
+    .hero-status.green { color: #86efac; }
+    .hero-status.orange { color: #fdba74; }
+
+    /* Progress Bar */
+    .progress-wrap {
+      margin-top: 16px;
+    }
+    .progress-track {
+      height: 10px;
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #60a5fa 0%, #4ade80 100%);
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.8);
+      margin-top: 6px;
+    }
+
+    /* Layout Helpers */
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .muted {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 6px 0 0;
+    }
+
+    /* Ride Buttons */
+    .ride-grid {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .ride {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 15px 16px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    .ride:active {
+      transform: scale(0.985);
+      background: var(--border);
+    }
+    .ride-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .ride-badge {
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffffff;
+      background: #173e70;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+    @media (prefers-color-scheme: dark) {
+      .ride-badge { background: #2563eb; }
+    }
+
+    /* Inputs */
+    input[type="month"],
+    input[type="number"],
+    input[type="date"] {
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 10px;
+      max-width: 155px;
+    }
+    input:focus-visible,
+    button:focus-visible {
+      outline: 3px solid rgba(59, 130, 246, 0.5);
+      outline-offset: 1px;
+    }
+
+    /* Small Buttons */
+    button.btn {
+      border: 0;
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 650;
+      cursor: pointer;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+    button.btn:active { transform: scale(0.97); }
+    button.btn:disabled { opacity: 0.42; cursor: not-allowed; }
+    button.btn-primary {
+      background: #173e70;
+      color: #ffffff;
+      border-color: transparent;
+    }
+    @media (prefers-color-scheme: dark) {
+      button.btn-primary { background: #2563eb; }
+    }
+    button.btn-danger {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border-color: transparent;
+    }
+
+    /* Notice Pill */
+    .notice-pill {
+      margin-top: 12px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      background: var(--surface-soft);
+      border-radius: 10px;
+      padding: 8px 12px;
+    }
+
+    /* Breakdown Chips */
+    .chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 10px 0 14px;
+    }
+    .chip {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 12px 0;
+    }
+
+    /* Scrollable History */
+    .history-scroll {
+      max-height: 300px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      margin-top: 12px;
+      padding-right: 4px;
+    }
+    .entry {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .entry:last-child { border-bottom: 0; padding-bottom: 2px; }
+    .entry-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 650;
+    }
+    .entry-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+    .entry-actions input[type="date"] {
+      font-size: 13px;
+      padding: 6px 8px;
+      max-width: 146px;
+    }
+
+    /* Backup Buttons */
+    .btn-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    .file-input {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 8px;
+      max-width: 100%;
+    }
+
+    /* Custom Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+      backdrop-filter: blur(4px);
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      width: 100%;
+      max-width: 360px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+    }
+    .modal-title { font-size: 17px; font-weight: 750; margin: 0 0 8px; }
+    .modal-text { font-size: 14px; color: var(--muted); margin: 0 0 18px; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
   </style>
 </head>
 <body>
 <main>
-  <h1>🚆 Mein D-Ticket</h1>
-  <p class="muted">Ein Tipp pro Fahrt. Dein persönlicher Fahrtenwert.</p>
+  <!-- Kopfbereich -->
+  <header class="app-header">
+    <div>
+      <h1 class="app-title">🚆 Mein D-Ticket</h1>
+      <p class="app-subtitle">Ein Tipp pro Fahrt. Dein persönlicher Fahrtenwert.</p>
+    </div>
+  </header>
 
+  <!-- Hero-Card: Monatswert & Fortschrittsbalken -->
   <section class="card hero">
-    <div>Fahrtenwert im Monat</div>
-    <div class="total" id="total">0 €</div>
-    <div id="balance" aria-live="polite"></div>
-    <div id="count" class="muted"></div>
+    <div class="hero-label">Fahrtenwert im Monat</div>
+    <div class="total" id="total">0,00 €</div>
+    <div id="balance" class="hero-status orange" aria-live="polite">Bis zum Ticketpreis: 63,00 €</div>
+    <div class="progress-wrap">
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <div class="progress-meta">
+        <span id="count">0 Fahrten</span>
+        <span id="progress-pct">0 % vom Ticketpreis</span>
+      </div>
+    </div>
   </section>
 
+  <!-- Monat & Ticketpreis -->
   <section class="card">
     <div class="row">
       <label for="month"><strong>Monat</strong></label>
       <input type="month" id="month">
     </div>
-    <div class="row" style="margin-top:14px">
+    <div class="row" style="margin-top:12px">
       <label for="price">Ticketpreis ab diesem Monat (€)</label>
       <input type="number" id="price" min="0" max="1000" step="0.01">
     </div>
     <p class="muted">Ein neuer Preis gilt ab dem gewählten Monat. Ältere Monate bleiben unverändert.</p>
   </section>
 
+  <!-- Schnellerfassung -->
   <section class="card">
-    <strong>Fahrt erfassen</strong>
-    <button class="ride" data-type="MVV">🚌 MVV <span>+10 €</span></button>
-    <button class="ride" data-type="DB Regio">🚉 DB Regio <span>+20 €</span></button>
-    <button class="ride" data-type="ICE-Zubringer">🚄 ICE-Zubringer <span>+30 €</span></button>
-    <p id="notice" class="muted" aria-live="polite">Standardmäßig wird das heutige Datum gespeichert.</p>
+    <h2 class="card-title">Fahrt erfassen</h2>
+    <div class="ride-grid">
+      <button class="ride" type="button" data-type="MVV">
+        <span class="ride-left">🚌 <span>MVV</span></span>
+        <span class="ride-badge">+10 €</span>
+      </button>
+      <button class="ride" type="button" data-type="DB Regio">
+        <span class="ride-left">🚉 <span>DB Regio</span></span>
+        <span class="ride-badge">+20 €</span>
+      </button>
+      <button class="ride" type="button" data-type="ICE-Zubringer">
+        <span class="ride-left">🚄 <span>ICE-Zubringer</span></span>
+        <span class="ride-badge">+30 €</span>
+      </button>
+    </div>
+    <div id="notice" class="notice-pill" aria-live="polite">Standardmäßig wird das heutige Datum gespeichert.</div>
   </section>
 
+  <!-- Monats- & Jahresübersicht -->
   <section class="card">
-    <strong>Monatsübersicht</strong>
-    <p id="breakdown"></p>
+    <h2 class="card-title">Monatsübersicht</h2>
+    <div class="chips" id="breakdown"></div>
+    <div class="divider"></div>
     <div class="row">
-      <strong>Jahresübersicht</strong>
+      <h2 class="card-title">Jahresübersicht</h2>
       <input type="number" id="year" min="2000" max="2100" step="1" aria-label="Jahr">
     </div>
-    <p id="yearsum"></p>
+    <p id="yearsum" style="font-size:15px;font-weight:650;margin:10px 0 0"></p>
   </section>
 
+  <!-- Scrollbare Monats-Historie -->
   <section class="card">
     <div class="row">
-      <strong>Fahrten im gewählten Monat</strong>
-      <button class="small" id="undo" disabled>↶ Letzte rückgängig</button>
+      <h2 class="card-title">Fahrten im Monat</h2>
+      <button class="btn" type="button" id="undo" disabled>↶ Letzte rückgängig</button>
     </div>
     <div id="history" class="history-scroll"></div>
   </section>
 
+  <!-- Backup & Export -->
   <section class="card">
-    <strong>Backup für iCloud</strong>
-    <p class="muted">Deine Fahrten liegen nur in diesem Browser auf diesem Gerät, nicht öffentlich auf GitHub. Speichere regelmäßig ein Backup in iCloud Drive, besonders vor einem Handywechsel.</p>
-    <button class="small" id="backup">Backup herunterladen</button>
-    <button class="small" id="csv">CSV exportieren</button>
-    <p>
-      <label>Backup wiederherstellen<br>
-        <input type="file" id="restore" accept=".json,application/json" style="max-width:100%;margin-top:8px">
-      </label>
-    </p>
+    <h2 class="card-title">Backup für iCloud</h2>
+    <p class="muted">Deine Fahrten liegen nur in diesem Browser auf diesem Gerät, nicht öffentlich auf GitHub. Speichere regelmäßig ein Backup in iCloud Drive.</p>
+    <div class="btn-group">
+      <button class="btn btn-primary" type="button" id="backup">⬇ Backup herunterladen</button>
+      <button class="btn" type="button" id="csv">CSV exportieren</button>
+    </div>
+    <div class="divider"></div>
+    <label for="restore" style="font-size:13px;font-weight:600;display:block">Backup wiederherstellen (.json)</label>
+    <input class="file-input" type="file" id="restore" accept=".json,application/json">
   </section>
 </main>
 
+<!-- In-App Dialog (ersetzt alert/confirm) -->
+<div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-box">
+    <h3 class="modal-title" id="modal-title">Hinweis</h3>
+    <p class="modal-text" id="modal-text"></p>
+    <div class="modal-actions">
+      <button class="btn" type="button" id="modal-cancel">Abbrechen</button>
+      <button class="btn btn-primary" type="button" id="modal-ok">OK</button>
+    </div>
+  </div>
+</div>
+
 <script>
-(()=>{
+(() => {
   'use strict';
 
-  // Dynamisches PNG-Icon für iOS Homescreen direkt aus dem Code erzeugen
+  // Dynamisches 180x180 PNG-Icon für iOS Homescreen direkt aus dem Code per Canvas erzeugen
   (function generatePngIcon() {
     try {
       const c = document.createElement('canvas');
@@ -125,41 +499,57 @@
       c.height = 180;
       const ctx = c.getContext('2d');
 
-      // Dunkelblauer Hintergrund
-      ctx.fillStyle = '#173e70';
+      // Verlaufshintergrund (Vollfläche, da iOS die Ecken selbst abrundet)
+      const grad = ctx.createLinearGradient(0, 0, 180, 180);
+      grad.addColorStop(0, '#0f294a');
+      grad.addColorStop(1, '#1e5294');
+      ctx.fillStyle = grad;
       ctx.fillRect(0, 0, 180, 180);
+
+      // Kleiner Helper für abgerundete Rechtecke (kompatibel mit älterem iOS)
+      const roundRect = (x, y, w, h, r) => {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      };
 
       // Weißer Zug-Körper
       ctx.fillStyle = '#ffffff';
-      ctx.beginPath();
-      ctx.roundRect(26, 42, 128, 86, 16);
+      roundRect(28, 36, 124, 90, 18);
       ctx.fill();
 
-      // Blaues Zug-Fenster
-      ctx.fillStyle = '#2e6bb0';
-      ctx.beginPath();
-      ctx.roundRect(40, 56, 100, 36, 8);
+      // Blaues Frontfenster
+      ctx.fillStyle = '#2563eb';
+      roundRect(42, 50, 96, 38, 10);
+      ctx.fill();
+
+      // Dezenter Lichtreflex im Fenster
+      ctx.fillStyle = 'rgba(255,255,255,0.22)';
+      roundRect(48, 55, 84, 10, 5);
       ctx.fill();
 
       // Scheinwerfer
-      ctx.fillStyle = '#173e70';
-      ctx.beginPath(); ctx.arc(54, 110, 8, 0, Math.PI * 2); ctx.fill();
-      ctx.beginPath(); ctx.arc(126, 110, 8, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#0f294a';
+      ctx.beginPath(); ctx.arc(54, 108, 8, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(126, 108, 8, 0, Math.PI * 2); ctx.fill();
 
-      // Mittlere Zierleiste
+      // Zierleiste / Grill
       ctx.fillStyle = '#cbd5e1';
-      ctx.beginPath();
-      ctx.roundRect(72, 106, 36, 8, 4);
+      roundRect(72, 104, 36, 8, 4);
       ctx.fill();
 
-      // Gleise in Mintgrün
-      ctx.strokeStyle = '#92f5bb';
+      // Mintgrüne Gleise
+      ctx.strokeStyle = '#86efac';
       ctx.lineWidth = 9;
       ctx.lineCap = 'round';
       ctx.beginPath();
       ctx.moveTo(52, 146); ctx.lineTo(128, 146);
-      ctx.moveTo(40, 158); ctx.lineTo(56, 134);
-      ctx.moveTo(140, 158); ctx.lineTo(124, 134);
+      ctx.moveTo(38, 158); ctx.lineTo(56, 134);
+      ctx.moveTo(142, 158); ctx.lineTo(124, 134);
       ctx.stroke();
 
       const pngUrl = c.toDataURL('image/png');
@@ -176,7 +566,7 @@
   const $ = id => document.getElementById(id),
         K = 'dt-rides-v2',
         P = 'dt-prices-v2',
-        values = {MVV:10, 'DB Regio':20, 'ICE-Zubringer':30};
+        values = { MVV: 10, 'DB Regio': 20, 'ICE-Zubringer': 30 };
 
   const today = () => {
     const d = new Date();
@@ -187,8 +577,36 @@
     ].join('-');
   };
 
-  const money = n => n.toLocaleString('de-DE', {style:'currency', currency:'EUR'});
+  const money = n => n.toLocaleString('de-DE', { style: 'currency', currency: 'EUR' });
 
+  // Custom Modal Helper (ohne natives alert/confirm)
+  let modalResolve = null;
+  function showModal({ title = 'Hinweis', text = '', confirmText = 'OK', cancelText = null, danger = false }) {
+    $('modal-title').textContent = title;
+    $('modal-text').textContent = text;
+    const okBtn = $('modal-ok');
+    const cancelBtn = $('modal-cancel');
+    okBtn.textContent = confirmText;
+    okBtn.className = danger ? 'btn btn-danger' : 'btn btn-primary';
+    if (cancelText) {
+      cancelBtn.textContent = cancelText;
+      cancelBtn.style.display = 'inline-block';
+    } else {
+      cancelBtn.style.display = 'none';
+    }
+    $('modal').classList.add('open');
+    return new Promise(resolve => { modalResolve = resolve; });
+  }
+  $('modal-ok').addEventListener('click', () => {
+    $('modal').classList.remove('open');
+    if (modalResolve) { modalResolve(true); modalResolve = null; }
+  });
+  $('modal-cancel').addEventListener('click', () => {
+    $('modal').classList.remove('open');
+    if (modalResolve) { modalResolve(false); modalResolve = null; }
+  });
+
+  // Bestehende Daten aus localStorage laden
   let rides = [], prices = {};
   try {
     const x = JSON.parse(localStorage.getItem(K) || '[]');
@@ -223,7 +641,7 @@
   function render() {
     const m = $('month').value || today().slice(0, 7);
     const monthEntries = rides
-      .map((ride, index) => ({ride, index}))
+      .map((ride, index) => ({ ride, index }))
       .filter(item => item.ride.date.slice(0, 7) === m)
       .sort((a, b) => b.ride.date.localeCompare(a.ride.date) || b.index - a.index);
 
@@ -235,17 +653,30 @@
 
     const diff = sum - price;
     $('balance').textContent = diff >= 0
-      ? 'Über Ticketkosten: ' + money(diff)
+      ? '✓ Über Ticketkosten: ' + money(diff)
       : 'Bis zum Ticketpreis: ' + money(-diff);
-    $('balance').className = diff >= 0 ? 'green' : 'orange';$('count').textContent = monthEntries.length + (monthEntries.length === 1 ? ' Fahrt' : ' Fahrten');
+    $('balance').className = 'hero-status ' + (diff >= 0 ? 'green' : 'orange');
 
-    $('breakdown').textContent = Object.keys(values)
-      .map(t => t + ': ' + monthEntries.filter(item => item.ride.type === t).length)
-      .join(' · ');
+    const pct = price > 0 ? Math.round((sum / price) * 100) : 100;
+    $('progress-fill').style.width = Math.min(100, Math.max(0, pct)) + '%';
+    $('progress-pct').textContent = pct + ' % vom Ticketpreis';
+    $('count').textContent = monthEntries.length + (monthEntries.length === 1 ? ' Fahrt' : ' Fahrten');
+
+    // Breakdown Chips
+    const breakdown = $('breakdown');
+    breakdown.replaceChildren();
+    Object.keys(values).forEach(t => {
+      const chip = document.createElement('span');
+      chip.className = 'chip';
+      const cnt = monthEntries.filter(item => item.ride.type === t).length;
+      chip.textContent = t + ': ' + cnt;
+      breakdown.append(chip);
+    });
 
     renderYear();
     $('undo').disabled = !rides.length;
 
+    // Scrollbare Monats-Historie
     const h = $('history');
     h.replaceChildren();
 
@@ -257,17 +688,17 @@
       return;
     }
 
-    monthEntries.forEach(({ride, index}) => {
+    monthEntries.forEach(({ ride, index }) => {
       const div = document.createElement('div');
       div.className = 'entry';
 
-      const info = document.createElement('div');
-      info.className = 'row entry-info';
+      const top = document.createElement('div');
+      top.className = 'entry-top';
       const label = document.createElement('span');
       label.textContent = ride.date.split('-').reverse().join('.') + ' · ' + ride.type;
-      const val = document.createElement('strong');
+      const val = document.createElement('span');
       val.textContent = money(ride.value);
-      info.append(label, val);
+      top.append(label, val);
 
       const actions = document.createElement('div');
       actions.className = 'entry-actions';
@@ -275,7 +706,7 @@
       const dateInput = document.createElement('input');
       dateInput.type = 'date';
       dateInput.value = ride.date;
-      dateInput.ariaLabel = 'Datum für Fahrt ändern';
+      dateInput.setAttribute('aria-label', 'Datum ändern');
       dateInput.addEventListener('change', () => {
         if (!validDate(dateInput.value)) {
           dateInput.value = ride.date;
@@ -288,11 +719,18 @@
       });
 
       const delBtn = document.createElement('button');
-      delBtn.className = 'small danger';
+      delBtn.className = 'btn btn-danger';
       delBtn.type = 'button';
       delBtn.textContent = 'Löschen';
-      delBtn.addEventListener('click', () => {
-        if (!confirm('Diese Fahrt (' + ride.date.split('-').reverse().join('.') + ' · ' + ride.type + ') wirklich löschen?')) return;
+      delBtn.addEventListener('click', async () => {
+        const confirmed = await showModal({
+          title: 'Fahrt löschen?',
+          text: ride.date.split('-').reverse().join('.') + ' · ' + ride.type + ' (' + money(ride.value) + ') wirklich entfernen?',
+          confirmText: 'Löschen',
+          cancelText: 'Abbrechen',
+          danger: true
+        });
+        if (!confirmed) return;
         rides.splice(index, 1);
         save();
         render();
@@ -300,7 +738,7 @@
       });
 
       actions.append(dateInput, delBtn);
-      div.append(info, actions);
+      div.append(top, actions);
       h.append(div);
     });
   }
@@ -312,23 +750,29 @@
     $('yearsum').textContent = yr.length + (yr.length === 1 ? ' Fahrt' : ' Fahrten') + ' · ' + money(sum) + ' Gegenwert';
   }
 
-  $('month').value = today().slice(0, 7);$('year').value = today().slice(0, 4);
+  $('month').value = today().slice(0, 7);
+  $('year').value = today().slice(0, 4);
 
   document.querySelectorAll('[data-type]').forEach(b => b.addEventListener('click', () => {
     const t = b.dataset.type;
-    rides.push({date: today(), type: t, value: values[t]});
-    $('month').value = today().slice(0, 7);$('year').value = today().slice(0, 4);
+    rides.push({ date: today(), type: t, value: values[t] });
+    $('month').value = today().slice(0, 7);
+    $('year').value = today().slice(0, 4);
     save();
     render();
-    $('notice').textContent = '✓ ' + t + ' gespeichert.';
+    $('notice').textContent = '✓ ' + t + ' (+' + values[t] + ' €) gespeichert.';
   }));
 
-  $('month').addEventListener('change', render);$('year').addEventListener('change', renderYear);
+  $('month').addEventListener('change', render);
+  $('year').addEventListener('change', renderYear);
 
-  $('price').addEventListener('change', () => {
+  $('price').addEventListener('change', async () => {
     const n = Number($('price').value);
     if (!Number.isFinite(n) || n < 0 || n > 1000) {
-      alert('Bitte einen Betrag zwischen 0 und 1000 eingeben.');
+      await showModal({
+        title: 'Ungültiger Preis',
+        text: 'Bitte einen Betrag zwischen 0 und 1000 € eingeben.'
+      });
       render();
       return;
     }
@@ -342,11 +786,11 @@
     rides.pop();
     save();
     render();
-    $('notice').textContent = 'Letzte erfasste Fahrt entfernt.';
+    $('notice').textContent = '↶ Letzte erfasste Fahrt entfernt.';
   });
 
   function download(name, text, type) {
-    const url = URL.createObjectURL(new Blob([text], {type}));
+    const url = URL.createObjectURL(new Blob([text], { type }));
     const a = document.createElement('a');
     a.href = url;
     a.download = name;
@@ -355,7 +799,7 @@
   }
 
   $('backup').addEventListener('click', () =>
-    download('D-Ticket-Backup.json', JSON.stringify({rides, prices}, null, 2), 'application/json')
+    download('D-Ticket-Backup.json', JSON.stringify({ rides, prices }, null, 2), 'application/json')
   );
 
   $('csv').addEventListener('click', () =>
@@ -379,8 +823,30 @@
         Array.isArray(x.prices) ||
         !Object.entries(x.prices).every(([k, v]) => /^\d{4}-\d{2}$/.test(k) && Number.isFinite(v) && v >= 0 && v <= 1000)
       ) throw Error();
-      if (!confirm('Alle bisherigen Fahrten durch dieses Backup ersetzen?')) return;
+      const confirmed = await showModal({
+        title: 'Backup wiederherstellen?',
+        text: 'Alle bisherigen Fahrten werden durch dieses Backup ersetzt.',
+        confirmText: 'Wiederherstellen',
+        cancelText: 'Abbrechen'
+      });
+      if (!confirmed) return;
       rides = x.rides;
       prices = x.prices;
       save();
       render();
+      $('notice').textContent = '✓ Backup wiederhergestellt.';
+    } catch {
+      await showModal({
+        title: 'Fehler',
+        text: 'Backup ist ungültig oder konnte nicht gelesen werden.'
+      });
+    } finally {
+      e.target.value = '';
+    }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
